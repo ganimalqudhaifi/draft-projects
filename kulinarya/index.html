@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kulinarya — Discover Food at Community Events</title>
+  <meta name="description" content="Find and list food vendors at community events near you. Car Free Day, street festivals, night markets — discover the best local food stalls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Playfair Display SC"', 'Georgia', 'serif'],
+            body: ['Karla', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FAF5FF',
+              100: '#F3E8FF',
+              200: '#E9D5FF',
+              300: '#D8B4FE',
+              400: '#A78BFA',
+              500: '#8B5CF6',
+              600: '#7C3AED',
+              700: '#6D28D9',
+              800: '#5B21B6',
+              900: '#4C1D95',
+            },
+          },
+          zIndex: {
+            '10': '10',
+            '20': '20',
+            '30': '30',
+            '40': '40',
+            '50': '50',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-body text-brand-900 bg-brand-50 antialiased">
+
+  <!-- ======================== NAVBAR ======================== -->
+  <header class="fixed top-4 left-4 right-4 z-50 max-w-7xl mx-auto" role="banner">
+    <nav class="bg-white/85 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg shadow-brand-900/5 px-5 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 group" aria-label="Kulinarya home">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-1.5.454M19.5 6h-15a1.5 1.5 0 00-1.5 1.5v9a1.5 1.5 0 001.5 1.5h15a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0019.5 6z" />
+            </svg>
+          </div>
+          <span class="font-heading text-xl font-bold tracking-tight">Kulinarya</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden md:flex items-center gap-8 text-sm font-medium" role="list">
+          <li><a href="#how-it-works" class="text-brand-700/80 hover:text-brand-700 transition-colors duration-200">How It Works</a></li>
+          <li><a href="#events" class="text-brand-700/80 hover:text-brand-700 transition-colors duration-200">Events</a></li>
+          <li><a href="#tenants" class="text-brand-700/80 hover:text-brand-700 transition-colors duration-200">Vendors</a></li>
+          <li><a href="#cta" class="text-brand-700/80 hover:text-brand-700 transition-colors duration-200">Get Started</a></li>
+        </ul>
+
+        <!-- Navbar CTA -->
+        <div class="flex items-center gap-3">
+          <a href="#cta" class="hidden sm:inline-flex items-center text-sm font-semibold text-brand-700 hover:text-brand-800 transition-colors duration-200 cursor-pointer">
+            Find Food
+          </a>
+          <a href="#cta" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-green-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-green-500/30 hover:-translate-y-0.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            List Your Stall
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================== HERO ======================== -->
+    <section class="relative min-h-screen flex items-center overflow-hidden pt-20" aria-label="Hero">
+      <!-- Background decoration -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-400/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-brand-300/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-200/10 rounded-full blur-3xl"></div>
+      </div>
+
+      <div class="relative w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 md:py-32">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+          <!-- Hero Left: Text -->
+          <div class="text-center lg:text-left space-y-7">
+            <div class="inline-flex items-center gap-2 bg-brand-100/80 text-brand-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full border border-brand-200/50">
+              <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+              Launching with Car Free Day Jakarta — July 2026
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight">
+              Discover <span class="text-brand-600">Street Food</span><br />
+              at Every Event
+            </h1>
+
+            <p class="text-brand-700/75 text-base sm:text-lg md:text-xl max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              Find real food vendors at Car Free Day, night markets, and street festivals.
+              See what's cooking, where they are, and what they serve — all in one place.
+            </p>
+
+            <!-- Hero Search / CTA -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+              <a href="#cta" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg shadow-brand-600/25 transition-all duration-200 hover:shadow-xl hover:shadow-brand-600/30 hover:-translate-y-0.5 cursor-pointer text-sm sm:text-base">
+                Find Food Near You
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="#how-it-works" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-brand-700 font-semibold px-6 py-3.5 rounded-xl border-2 border-brand-200 hover:border-brand-400 transition-all duration-200 cursor-pointer text-sm sm:text-base">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.986V5.653z" />
+                </svg>
+                See How It Works
+              </a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="flex flex-wrap items-center gap-6 justify-center lg:justify-start pt-3">
+              <div class="flex -space-x-3" aria-hidden="true">
+                <img src="https://i.pravatar.cc/48?img=1" alt="" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" width="40" height="40" />
+                <img src="https://i.pravatar.cc/48?img=2" alt="" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" width="40" height="40" />
+                <img src="https://i.pravatar.cc/48?img=3" alt="" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" width="40" height="40" />
+                <img src="https://i.pravatar.cc/48?img=4" alt="" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" width="40" height="40" />
+                <img src="https://i.pravatar.cc/48?img=5" alt="" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" width="40" height="40" />
+              </div>
+              <div class="text-left">
+                <p class="text-sm font-semibold text-brand-900">1,200+ Vendors</p>
+                <p class="text-xs text-brand-600/70">joined from Jakarta alone</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right: Visual Mockup -->
+          <div class="relative hidden lg:block" aria-hidden="true">
+            <div class="relative">
+              <!-- Main mockup card -->
+              <div class="bg-white rounded-3xl shadow-2xl shadow-brand-900/10 overflow-hidden border border-white/20">
+                <div class="px-5 py-4 border-b border-gray-100 flex items-center gap-2">
+                  <div class="flex gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                  </div>
+                  <div class="ml-4 text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full">karfree.kulinarya.id</div>
+                </div>
+                <!-- Mockup content -->
+                <div class="p-5 space-y-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full bg-green-500" aria-label="Live indicator"></div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Car Free Day — Sudirman</span>
+                    <span class="ml-auto text-xs text-brand-600 font-semibold">Today, 6–11 AM</span>
+                  </div>
+                  <div class="relative rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100/50 p-4">
+                    <div class="flex items-center justify-between mb-3">
+                      <h3 class="font-heading text-sm font-bold">Nearby Stalls</h3>
+                      <button type="button" class="text-xs text-brand-600 font-semibold hover:text-brand-700 transition-colors duration-200 cursor-pointer">View Map →</button>
+                    </div>
+                    <div class="space-y-3">
+                      <!-- Stall item 1 -->
+                      <div class="flex items-center gap-3 bg-white/80 rounded-xl p-3 shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center flex-shrink-0 text-lg" aria-hidden="true">🍜</div>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-sm font-bold truncate">Bakso Merdeka</p>
+                          <p class="text-xs text-gray-500 truncate">Bakso, Mie Ayam · Rp 15K–25K</p>
+                        </div>
+                        <span class="flex-shrink-0 bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Open</span>
+                      </div>
+                      <!-- Stall item 2 -->
+                      <div class="flex items-center gap-3 bg-white/80 rounded-xl p-3 shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center flex-shrink-0 text-lg" aria-hidden="true">🥟</div>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-sm font-bold truncate">Dimsum Ibu Rina</p>
+                          <p class="text-xs text-gray-500 truncate">Dimsum, Siomay · Rp 10K–30K</p>
+                        </div>
+                        <span class="flex-shrink-0 bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Open</span>
+                      </div>
+                      <!-- Stall item 3 -->
+                      <div class="flex items-center gap-3 bg-white/80 rounded-xl p-3 shadow-sm transition-all duration-200 hover:shadow-md cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center flex-shrink-0 text-lg" aria-hidden="true">🥤</div>
+                        <div class="flex-1 min-w-0">
+                          <p class="text-sm font-bold truncate">Es Campur Kamek</p>
+                          <p class="text-xs text-gray-500 truncate">Es Campur, Es Buah · Rp 10K–20K</p>
+                        </div>
+                        <span class="flex-shrink-0 bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Open</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Map mini preview -->
+                  <div class="bg-gray-100 rounded-xl h-20 flex items-center justify-center border border-gray-200">
+                    <div class="flex items-center gap-1.5 text-xs text-gray-400">
+                      <svg class="w-4 h-4 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                      </svg>
+                      <span>12 active vendors on the map</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Decorative element -->
+              <div class="absolute -bottom-6 -right-6 w-full h-full rounded-3xl border-2 border-brand-200/30 -z-10" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== HOW IT WORKS ======================== -->
+    <section id="how-it-works" class="relative py-24 lg:py-32" aria-label="How it works">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-block text-xs font-bold text-brand-600 uppercase tracking-[0.2em] mb-4">Simple Process</span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+            How Kulinarya Works
+          </h2>
+          <p class="text-brand-700/70 mt-4 text-base sm:text-lg">
+            One platform for vendors and food lovers to connect at every community event.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
+          <!-- Step 1 -->
+          <div class="group relative bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-heading text-lg font-bold shadow-lg" aria-hidden="true">1</div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center mb-6 transition-colors duration-200 group-hover:bg-brand-200">
+              <svg class="w-7 h-7 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold mb-3">For Vendors</h3>
+            <p class="text-brand-700/70 text-sm leading-relaxed">
+              Register your stall, upload your menu, and pick your events.
+              Set your location pin and go live in under 5 minutes.
+            </p>
+            <a href="#cta" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 mt-4 transition-colors duration-200 cursor-pointer">
+              Register your stall
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="group relative bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-heading text-lg font-bold shadow-lg" aria-hidden="true">2</div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center mb-6 transition-colors duration-200 group-hover:bg-brand-200">
+              <svg class="w-7 h-7 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold mb-3">Find Events</h3>
+            <p class="text-brand-700/70 text-sm leading-relaxed">
+              Browse upcoming community events — Car Free Day, night markets,
+              street festivals. See which vendors will be there.
+            </p>
+            <a href="#events" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 mt-4 transition-colors duration-200 cursor-pointer">
+              Explore events
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="group relative bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-heading text-lg font-bold shadow-lg" aria-hidden="true">3</div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center mb-6 transition-colors duration-200 group-hover:bg-brand-200">
+              <svg class="w-7 h-7 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-bold mb-3">Discover & Eat</h3>
+            <p class="text-brand-700/70 text-sm leading-relaxed">
+              Use the map to find vendors near you, browse menus and prices,
+              and head straight to the stall — no app download needed.
+            </p>
+            <a href="#cta" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700 mt-4 transition-colors duration-200 cursor-pointer">
+              Find food now
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== UPCOMING EVENTS ======================== -->
+    <section id="events" class="relative py-24 lg:py-32" aria-label="Upcoming events">
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-50/0 via-brand-100/40 to-brand-50/0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-block text-xs font-bold text-brand-600 uppercase tracking-[0.2em] mb-4">Featured Events</span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+            Upcoming Community Events
+          </h2>
+          <p class="text-brand-700/70 mt-4 text-base sm:text-lg">
+            Thousands of food vendors gather at these events. Find what's cooking near you.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Event Card 1: Car Free Day -->
+          <article class="group bg-white rounded-2xl overflow-hidden shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer" itemscope itemtype="https://schema.org/Event">
+            <div class="relative h-48 bg-gradient-to-br from-brand-300 to-brand-600 overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-900/60 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/10">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                    Monthly
+                  </span>
+                  <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Next: July 5</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="font-heading text-xl font-bold" itemprop="name">Car Free Day — Sudirman</h3>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span itemprop="location">Jalan Sudirman, Jakarta</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Every Sunday · 6:00 – 11:00 AM</span>
+              </div>
+              <p class="text-sm text-brand-700/60" itemprop="description">Jakarta's biggest weekly street food gathering. 80+ vendors every Sunday along the main boulevard.</p>
+              <div class="flex items-center gap-2 pt-2">
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">80+ Vendors</span>
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">50K+ Visitors</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event Card 2: Street Food Festival -->
+          <article class="group bg-white rounded-2xl overflow-hidden shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer" itemscope itemtype="https://schema.org/Event">
+            <div class="relative h-48 bg-gradient-to-br from-orange-300 to-red-500 overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-orange-900/60 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/10">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                    Quarterly
+                  </span>
+                  <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Next: Aug 15</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="font-heading text-xl font-bold" itemprop="name">Jakarta Street Food Festival</h3>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span itemprop="location">Kota Tua, Jakarta</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Sat–Sun · 10:00 AM – 10:00 PM</span>
+              </div>
+              <p class="text-sm text-brand-700/60" itemprop="description">A weekend celebration of Indonesia's best street food. 50+ curated vendors from across the city.</p>
+              <div class="flex items-center gap-2 pt-2">
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">50+ Vendors</span>
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">20K+ Visitors</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event Card 3: Night Market -->
+          <article class="group bg-white rounded-2xl overflow-hidden shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer" itemscope itemtype="https://schema.org/Event">
+            <div class="relative h-48 bg-gradient-to-br from-indigo-400 to-purple-600 overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-purple-900/60 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/10">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                    Weekly
+                  </span>
+                  <span class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">Every Weekend</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 space-y-3">
+              <h3 class="font-heading text-xl font-bold" itemprop="name">Kemang Night Market</h3>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span itemprop="location">Kemang, Jakarta Selatan</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-brand-700/60">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Fri–Sun · 5:00 PM – 12:00 AM</span>
+              </div>
+              <p class="text-sm text-brand-700/60" itemprop="description">Weekend night market with 30+ food stalls, live music, and a vibrant community atmosphere.</p>
+              <div class="flex items-center gap-2 pt-2">
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">30+ Vendors</span>
+                <span class="bg-brand-100 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-lg">5K+ Visitors</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center mt-12">
+          <a href="#cta" class="inline-flex items-center gap-2 text-brand-600 hover:text-brand-700 font-semibold transition-colors duration-200 cursor-pointer">
+            View all events
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== STATS ======================== -->
+    <section class="relative py-20 lg:py-28" aria-label="Platform statistics">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl shadow-brand-600/25">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center">
+            <div>
+              <p class="font-heading text-4xl sm:text-5xl font-bold text-white">1,200+</p>
+              <p class="text-brand-200 text-sm sm:text-base mt-1">Registered Vendors</p>
+            </div>
+            <div>
+              <p class="font-heading text-4xl sm:text-5xl font-bold text-white">24</p>
+              <p class="text-brand-200 text-sm sm:text-base mt-1">Active Events</p>
+            </div>
+            <div>
+              <p class="font-heading text-4xl sm:text-5xl font-bold text-white">80K+</p>
+              <p class="text-brand-200 text-sm sm:text-base mt-1">Monthly Visitors</p>
+            </div>
+            <div>
+              <p class="font-heading text-4xl sm:text-5xl font-bold text-white">97%</p>
+              <p class="text-brand-200 text-sm sm:text-base mt-1">Approval Rate in 24h</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== FEATURED VENDORS ======================== -->
+    <section id="tenants" class="relative py-24 lg:py-32" aria-label="Featured vendors">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-block text-xs font-bold text-brand-600 uppercase tracking-[0.2em] mb-4">Popular Vendors</span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+            Trusted by Local Food Heroes
+          </h2>
+          <p class="text-brand-700/70 mt-4 text-base sm:text-lg">
+            From bakso legends to fusion pioneers — discover the vendors that make every event special.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Vendor 1 -->
+          <article class="bg-white rounded-2xl p-6 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center flex-shrink-0 text-2xl" aria-hidden="true">🍜</div>
+              <div>
+                <h3 class="font-heading text-lg font-bold">Bakso Merdeka</h3>
+                <p class="text-sm text-brand-700/60">Bakso · Mie Ayam</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-brand-700/50 mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Car Free Day · Pasar Minggu · BSD</span>
+            </div>
+            <p class="text-sm text-brand-700/60 leading-relaxed mb-4">
+              Legendary bakso since 2010. Known for giant bakso and homemade sambal. A CFD icon.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs bg-brand-100 text-brand-700 font-semibold px-2.5 py-1 rounded-lg">Rp 15K–35K</span>
+              <span class="text-xs bg-green-50 text-green-700 font-semibold px-2.5 py-1 rounded-lg">Cash · QRIS</span>
+            </div>
+          </article>
+
+          <!-- Vendor 2 -->
+          <article class="bg-white rounded-2xl p-6 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-yellow-100 flex items-center justify-center flex-shrink-0 text-2xl" aria-hidden="true">🥟</div>
+              <div>
+                <h3 class="font-heading text-lg font-bold">Dimsum Ibu Rina</h3>
+                <p class="text-sm text-brand-700/60">Dimsum · Siomay</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-brand-700/50 mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Kota Tua · Kemang · SCBD</span>
+            </div>
+            <p class="text-sm text-brand-700/60 leading-relaxed mb-4">
+              Handmade dimsum with a modern twist. 10+ filling varieties from classic siomay to truffle chicken.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs bg-brand-100 text-brand-700 font-semibold px-2.5 py-1 rounded-lg">Rp 12K–30K</span>
+              <span class="text-xs bg-green-50 text-green-700 font-semibold px-2.5 py-1 rounded-lg">GoPay · QRIS</span>
+            </div>
+          </article>
+
+          <!-- Vendor 3 -->
+          <article class="bg-white rounded-2xl p-6 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10 hover:-translate-y-1 cursor-pointer">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-16 h-16 rounded-2xl bg-red-100 flex items-center justify-center flex-shrink-0 text-2xl" aria-hidden="true">🥤</div>
+              <div>
+                <h3 class="font-heading text-lg font-bold">Es Campur Kamek</h3>
+                <p class="text-sm text-brand-700/60">Es Campur · Es Buah</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-brand-700/50 mb-3">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span>Car Free Day · City Parks</span>
+            </div>
+            <p class="text-sm text-brand-700/60 leading-relaxed mb-4">
+              The ultimate es campur experience. 20+ toppings, homemade syrup, and the creamiest es serut in town.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs bg-brand-100 text-brand-700 font-semibold px-2.5 py-1 rounded-lg">Rp 10K–25K</span>
+              <span class="text-xs bg-green-50 text-green-700 font-semibold px-2.5 py-1 rounded-lg">Cash · OVO · QRIS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TESTIMONIALS ======================== -->
+    <section class="relative py-24 lg:py-32" aria-label="Testimonials">
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-50/0 via-brand-100/30 to-brand-50/0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="inline-block text-xs font-bold text-brand-600 uppercase tracking-[0.2em] mb-4">Testimonials</span>
+          <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+            Loved by Vendors & Food Lovers
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+          <!-- Testimonial 1 -->
+          <figure class="bg-white rounded-2xl p-8 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10">
+            <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+            </div>
+            <blockquote class="text-brand-700/75 leading-relaxed mb-6">
+              "Since joining Kulinarya, my customer base has doubled on CFD Sundays. People find me on the map and walk straight to my stall — no more shouting over traffic!"
+            </blockquote>
+            <figcaption class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-orange-200 flex items-center justify-center text-lg font-bold text-orange-700" aria-hidden="true">B</div>
+              <div>
+                <p class="font-bold text-sm">Budi</p>
+                <p class="text-xs text-brand-700/50">Bakso Merdeka · CFD Vendor since 2024</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Testimonial 2 -->
+          <figure class="bg-white rounded-2xl p-8 shadow-lg shadow-brand-900/5 border border-white/60 transition-all duration-300 hover:shadow-xl hover:shadow-brand-900/10">
+            <div class="flex items-center gap-1 mb-4" aria-label="5 out of 5 stars">
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+              <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+            </div>
+            <blockquote class="text-brand-700/75 leading-relaxed mb-6">
+              "I used to wander around CFD for 20 minutes trying to find something good. Now I check Kulinarya before leaving home, know exactly where to go, and what's in my budget."
+            </blockquote>
+            <figcaption class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-pink-200 flex items-center justify-center text-lg font-bold text-pink-700" aria-hidden="true">R</div>
+              <div>
+                <p class="font-bold text-sm">Rina</p>
+                <p class="text-xs text-brand-700/50">CFD Regular · Event Food Explorer</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CTA SECTION ======================== -->
+    <section id="cta" class="relative py-24 lg:py-32" aria-label="Get started">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-xl shadow-brand-900/5 border border-brand-100/80 text-center relative overflow-hidden">
+          <!-- Decorative dots -->
+          <div class="absolute top-0 right-0 opacity-5 pointer-events-none" aria-hidden="true">
+            <svg width="200" height="200" viewBox="0 0 200 200"><g fill="#7C3AED"><circle cx="20" cy="20" r="3"/><circle cx="60" cy="20" r="3"/><circle cx="100" cy="20" r="3"/><circle cx="140" cy="20" r="3"/><circle cx="180" cy="20" r="3"/><circle cx="20" cy="60" r="3"/><circle cx="60" cy="60" r="3"/><circle cx="100" cy="60" r="3"/><circle cx="140" cy="60" r="3"/><circle cx="180" cy="60" r="3"/><circle cx="20" cy="100" r="3"/><circle cx="60" cy="100" r="3"/><circle cx="100" cy="100" r="3"/><circle cx="140" cy="100" r="3"/><circle cx="180" cy="100" r="3"/></g></svg>
+          </div>
+
+          <div class="relative space-y-8">
+            <span class="inline-block text-xs font-bold text-brand-600 uppercase tracking-[0.2em]">Join the Movement</span>
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight max-w-2xl mx-auto">
+              Ready to Discover or List?
+            </h2>
+            <p class="text-brand-700/70 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+              Whether you're a food vendor looking for more customers or a food lover searching for your next meal — we've got you covered.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-green-500/25 transition-all duration-200 hover:shadow-xl hover:shadow-green-500/30 hover:-translate-y-0.5 text-sm sm:text-base cursor-pointer">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                List Your Stall — Free
+              </a>
+              <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-brand-600/25 transition-all duration-200 hover:shadow-xl hover:shadow-brand-600/30 hover:-translate-y-0.5 text-sm sm:text-base cursor-pointer">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                Find Food Near You
+              </a>
+            </div>
+
+            <p class="text-xs text-brand-700/40">
+              No app download needed · Works on any phone · Free for vendors
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="bg-brand-900 text-brand-100" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1 space-y-4">
+          <a href="#" class="flex items-center gap-2" aria-label="Kulinarya home">
+            <div class="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-1.5.454M19.5 6h-15a1.5 1.5 0 00-1.5 1.5v9a1.5 1.5 0 001.5 1.5h15a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0019.5 6z" />
+              </svg>
+            </div>
+            <span class="font-heading text-xl font-bold text-white">Kulinarya</span>
+          </a>
+          <p class="text-brand-300 text-sm leading-relaxed max-w-xs">
+            Connecting food lovers with the best local vendors at community events across Indonesia.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-800 hover:bg-brand-700 flex items-center justify-center transition-colors duration-200 cursor-pointer" aria-label="Instagram">
+              <svg class="w-5 h-5 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-800 hover:bg-brand-700 flex items-center justify-center transition-colors duration-200 cursor-pointer" aria-label="Twitter / X">
+              <svg class="w-5 h-5 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-brand-800 hover:bg-brand-700 flex items-center justify-center transition-colors duration-200 cursor-pointer" aria-label="TikTok">
+              <svg class="w-5 h-5 text-brand-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10.5V12a7 7 0 01-7 7h-1a7 7 0 01-7-7v-1a7 7 0 017-7h1a7 7 0 017 7v.5M12 3v13.5a3.5 3.5 0 01-7 0V12m14-1.5V12a7 7 0 01-7 7h-1a7 7 0 01-7-7v-1a7 7 0 017-7h1a7 7 0 017 7z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- For Vendors -->
+        <div>
+          <h4 class="font-heading text-base font-bold text-white mb-5">For Vendors</h4>
+          <ul class="space-y-3 text-sm" role="list">
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Register Your Stall</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Vendor Dashboard</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Pricing Guide</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Success Stories</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Vendor FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- For Attendees -->
+        <div>
+          <h4 class="font-heading text-base font-bold text-white mb-5">For Food Lovers</h4>
+          <ul class="space-y-3 text-sm" role="list">
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Browse Events</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Event Map</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Cuisine Guide</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Mobile App</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Attendee FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="font-heading text-base font-bold text-white mb-5">Company</h4>
+          <ul class="space-y-3 text-sm" role="list">
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">About Us</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Blog</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Careers</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Privacy Policy</a></li>
+            <li><a href="#" class="text-brand-300 hover:text-white transition-colors duration-200 cursor-pointer">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-brand-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-400">
+        <p>&copy; 2026 Kulinarya. All rights reserved.</p>
+        <p class="text-brand-500 text-xs">Made with ❤️ for Indonesia's street food community</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== SCROLL ANIMATION ======================== -->
+  <script>
+    // Simple intersection observer for fade-in animations (respects reduced motion via CSS)
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-8');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Observe all section direct children of main that are not the hero
+      document.querySelectorAll('main > section:not(:first-child) > div:first-child').forEach(el => {
+        el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
