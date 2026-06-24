@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Butcher's Table — Premium Steakhouse in Capitol Hill, Seattle. Dry-aged prime cuts, craft cocktails, and an unforgettable dining experience." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>The Butcher's Table | Seattle Steakhouse</title>
+
+  <!-- Preload key resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind via CDN (lightweight, just utilities) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display SC', 'serif'],
+            body: ['Karla', 'sans-serif'],
+          },
+          colors: {
+            steak: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              200: '#fecaca',
+              300: '#fca5a5',
+              400: '#f87171',
+              500: '#dc2626',
+              600: '#b91c1c',
+              700: '#991b1b',
+              800: '#7f1d1d',
+              900: '#450a0a',
+              950: '#1f0404',
+            },
+            gold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#ca8a04',
+              600: '#a16207',
+              700: '#854d0e',
+              800: '#713f12',
+              900: '#422006',
+            },
+            midnight: {
+              50: '#f6f6f6',
+              100: '#e7e7e7',
+              200: '#d1d1d1',
+              300: '#b0b0b0',
+              400: '#888888',
+              500: '#6d6d6d',
+              600: '#5d5d5d',
+              700: '#4f4f4f',
+              800: '#1a1a1a',
+              900: '#0a0a0a',
+              950: '#050505',
+            },
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            'fade-left': 'fadeLeft 0.8s ease-out forwards',
+            'fade-right': 'fadeRight 0.8s ease-out forwards',
+            'scale-in': 'scaleIn 0.6s ease-out forwards',
+            'shimmer': 'shimmer 3s ease-in-out infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'reveal': 'reveal 1.5s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(40px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeLeft: {
+              '0%': { opacity: '0', transform: 'translateX(40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            fadeRight: {
+              '0%': { opacity: '0', transform: 'translateX(-40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            scaleIn: {
+              '0%': { opacity: '0', transform: 'scale(0.9)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            },
+            shimmer: {
+              '0%, 100%': { opacity: '0.5' },
+              '50%': { opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            reveal: {
+              '0%': { clipPath: 'inset(0 100% 0 0)' },
+              '100%': { clipPath: 'inset(0 0% 0 0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ============================================
+       BASE & RESET
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      background-color: #0a0a0a;
+      color: #e7e7e7;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       SCROLLBAR
+       ============================================ */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #4f4f4f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6d6d6d; }
+
+    /* ============================================
+       REVEAL ON SCROLL (Intersection Observer)
+       ============================================ */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-on-scroll.reveal-left {
+      transform: translateX(-40px);
+    }
+    .reveal-on-scroll.reveal-left.revealed {
+      transform: translateX(0);
+    }
+    .reveal-on-scroll.reveal-right {
+      transform: translateX(40px);
+    }
+    .reveal-on-scroll.reveal-right.revealed {
+      transform: translateX(0);
+    }
+    .reveal-on-scroll.reveal-scale {
+      transform: scale(0.92);
+    }
+    .reveal-on-scroll.reveal-scale.revealed {
+      transform: scale(1);
+    }
+    .reveal-on-scroll .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-on-scroll .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-on-scroll .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-on-scroll .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-on-scroll .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-on-scroll .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ============================================
+       TEXT REVEAL (Line-by-line)
+       ============================================ */
+    .text-reveal {
+      display: block;
+      overflow: hidden;
+    }
+    .text-reveal span {
+      display: block;
+      transform: translateY(100%);
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .text-reveal.revealed span {
+      transform: translateY(0);
+    }
+    .text-reveal .tr-delay-1 { transition-delay: 0.1s; }
+    .text-reveal .tr-delay-2 { transition-delay: 0.2s; }
+    .text-reveal .tr-delay-3 { transition-delay: 0.3s; }
+
+    /* ============================================
+       PARALLAX (CSS-based, GPU-friendly)
+       ============================================ */
+    .parallax-container {
+      overflow: hidden;
+      position: relative;
+    }
+    .parallax-bg {
+      will-change: transform;
+      transition: transform 0.1s linear;
+    }
+
+    /* ============================================
+       HERO OVERLAY
+       ============================================ */
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 10, 10, 0.2) 0%,
+        rgba(10, 10, 10, 0.6) 40%,
+        rgba(10, 10, 10, 0.95) 100%
+      );
+    }
+
+    /* ============================================
+       HERO DIVIDER
+       ============================================ */
+    .hero-divider {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .hero-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 80px;
+    }
+
+    /* ============================================
+       NAVBAR
+       ============================================ */
+    .navbar {
+      transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+    }
+    .navbar.scrolled {
+      background-color: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .navbar.scrolled .nav-inner {
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    /* ============================================
+       NAV LINK UNDERLINE ANIMATION
+       ============================================ */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: #ca8a04;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ============================================
+       MOBILE MENU
+       ============================================ */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  opacity 0.3s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    /* ============================================
+       MENU ITEM CARD
+       ============================================ */
+    .menu-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.4s ease,
+                  border-color 0.4s ease;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(202, 138, 4, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                  0 0 40px rgba(202, 138, 4, 0.05);
+    }
+    .menu-card:hover .menu-card-glow {
+      opacity: 1;
+    }
+    .menu-card-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(202, 138, 4, 0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .menu-card .menu-price {
+      color: #ca8a04;
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.125rem;
+    }
+
+    /* ============================================
+       IMAGE GALLERY
+       ============================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+    .gallery-item.tall {
+      aspect-ratio: 1 / 1.5;
+      grid-row: span 2;
+    }
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 2 / 1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.7);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 10, 0.9) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+    }
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    /* ============================================
+       RESERVATION FORM
+       ============================================ */
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      color: #e7e7e7;
+      font-family: 'Karla', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      outline: none;
+    }
+    .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+    .form-input:hover {
+      border-color: rgba(202, 138, 4, 0.3);
+    }
+    .form-input:focus {
+      border-color: #ca8a04;
+      box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .form-input.error {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+    .form-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+    }
+    .form-error {
+      color: #f87171;
+      font-size: 0.8125rem;
+      margin-top: 0.375rem;
+      display: none;
+    }
+    .form-error.visible {
+      display: block;
+    }
+
+    /* ============================================
+       BUTTONS
+       ============================================ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #ca8a04 0%, #a16207 100%);
+      color: #0a0a0a;
+      font-family: 'Karla', sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(202, 138, 4, 0.25);
+      filter: brightness(1.1);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid #ca8a04;
+      outline-offset: 4px;
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: #e7e7e7;
+      font-family: 'Karla', sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.875rem 2.25rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      border-color: #ca8a04;
+      color: #ca8a04;
+      background: rgba(202, 138, 4, 0.05);
+      transform: translateY(-2px);
+    }
+    .btn-outline:focus-visible {
+      outline: 2px solid #ca8a04;
+      outline-offset: 4px;
+    }
+
+    /* ============================================
+       LOADING SPINNER
+       ============================================ */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(10, 10, 10, 0.2);
+      border-top-color: #0a0a0a;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .spinner.active {
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================
+       COUNTER
+       ============================================ */
+    .counter-value {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      background: linear-gradient(135deg, #ca8a04, #fde047);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ============================================
+       TESTIMONIAL CARDS
+       ============================================ */
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 2rem;
+      flex: 0 0 380px;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(202, 138, 4, 0.2);
+    }
+
+    /* ============================================
+       SOCIAL LINKS
+       ============================================ */
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      transition: all 0.3s ease;
+    }
+    .social-link:hover {
+      border-color: #ca8a04;
+      color: #ca8a04;
+      background: rgba(202, 138, 4, 0.05);
+      transform: translateY(-2px);
+    }
+    .social-link:focus-visible {
+      outline: 2px solid #ca8a04;
+      outline-offset: 4px;
+    }
+
+    /* ============================================
+       SUCCESS TOAST
+       ============================================ */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+      border: 1px solid rgba(202, 138, 4, 0.3);
+      border-radius: 16px;
+      padding: 1.25rem 1.75rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      transform: translateY(120%);
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 100;
+      max-width: 400px;
+    }
+    .toast.visible {
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       DECORATIVE DIVIDER
+       ============================================ */
+    .divider-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, #ca8a04, transparent);
+    }
+    .divider-center {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ca8a04, transparent);
+      margin: 0 auto;
+    }
+    .divider-gold {
+      width: 100%;
+      max-width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(202, 138, 4, 0.5), transparent);
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       AMBIENT BACKGROUND ORBS
+       ============================================ */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    /* ============================================
+       TESTIMONIALS SCROLL CONTAINER
+       ============================================ */
+    .testimonials-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 1rem 0 2rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .testimonials-scroll::-webkit-scrollbar { display: none; }
+    .testimonials-scroll > * {
+      scroll-snap-align: start;
+    }
+
+    /* ============================================
+       FLOATING RESERVE BUTTON (Mobile)
+       ============================================ */
+    .floating-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .floating-cta.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       REDUCED MOTION
+       ============================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      html { font-size: 15px; }
+      .counter-value { font-size: 2.75rem; }
+      .gallery-grid {
+        gap: 8px;
+      }
+      .gallery-item.tall {
+        grid-row: span 1;
+        aspect-ratio: 1;
+      }
+      .testimonial-card {
+        flex: 0 0 300px;
+        padding: 1.5rem;
+      }
+      .hero-divider svg {
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+      .counter-value { font-size: 2.25rem; }
+    }
+
+    /* ============================================
+       PRINT
+       ============================================ */
+    @media print {
+      .navbar, .floating-cta, .toast { display: none; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       NAVBAR
+       ============================================ -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner max-w-7xl mx-auto px-6 py-5 flex items-center justify-between transition-all duration-400">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group" aria-label="The Butcher's Table — Home">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-midnight-900 font-display font-bold text-lg transition-transform duration-300 group-hover:scale-105">
+          BT
+        </div>
+        <span class="font-display text-lg text-white hidden sm:block">The Butcher's Table</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm text-white/70 hover:text-white transition-colors duration-200">About</a>
+        <a href="#menu" class="nav-link text-sm text-white/70 hover:text-white transition-colors duration-200">Menu</a>
+        <a href="#gallery" class="nav-link text-sm text-white/70 hover:text-white transition-colors duration-200">Gallery</a>
+        <a href="#testimonials" class="nav-link text-sm text-white/70 hover:text-white transition-colors duration-200">Reviews</a>
+        <a href="#contact" class="nav-link text-sm text-white/70 hover:text-white transition-colors duration-200">Contact</a>
+        <a href="#reservations" class="btn-primary text-sm py-2.5 px-6 font-medium tracking-normal normal-case">Reserve a Table</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden w-11 h-11 flex items-center justify-center rounded-full border border-white/10 hover:border-gold-500/50 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-gold-500"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        type="button"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 text-white hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="mobile-menu md:hidden" role="menu">
+      <div class="px-6 pb-6 pt-2 flex flex-col gap-3">
+        <a href="#about" class="block px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200" role="menuitem">About</a>
+        <a href="#menu" class="block px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200" role="menuitem">Menu</a>
+        <a href="#gallery" class="block px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200" role="menuitem">Gallery</a>
+        <a href="#testimonials" class="block px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200" role="menuitem">Reviews</a>
+        <a href="#contact" class="block px-4 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200" role="menuitem">Contact</a>
+        <a href="#reservations" class="btn-primary text-sm py-3 px-6 mt-2 font-medium tracking-normal normal-case justify-center">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden" aria-label="Hero">
+    <!-- Background Image (CSS gradient as placeholder + dark overlay) -->
+    <div class="absolute inset-0 parallax-container">
+      <div id="hero-parallax" class="absolute inset-0 parallax-bg" style="transform: translateY(0);">
+        <div class="absolute inset-0" style="background:
+          radial-gradient(ellipse 80% 60% at 50% 30%, rgba(220, 38, 38, 0.15), transparent),
+          radial-gradient(ellipse 60% 40% at 30% 60%, rgba(202, 138, 4, 0.08), transparent),
+          radial-gradient(ellipse 50% 50% at 70% 70%, rgba(120, 30, 30, 0.2), transparent),
+          linear-gradient(180deg, #050505 0%, #1a0a0a 40%, #0a0a0a 100%);">
+        </div>
+        <!-- Subtle pattern overlay -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22><path d=%22M20 0L40 20L20 40L0 20Z%22 fill=%22white%22 stroke=%22none%22/></svg>'); background-size: 60px 60px;"></div>
+      </div>
+    </div>
+
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-steak-500/10 top-20 -left-20"></div>
+    <div class="ambient-orb w-80 h-80 bg-gold-500/10 bottom-40 right-0"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <!-- Section label -->
+      <div class="reveal-on-scroll reveal-scale mb-6">
+        <span class="inline-block text-gold-500 text-xs tracking-[0.25em] uppercase font-body font-medium">Est. 2024 — Capitol Hill, Seattle</span>
+      </div>
+
+      <!-- Main Heading (Text Reveal) -->
+      <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-white leading-[1.05] mb-8">
+        <span class="text-reveal block"><span class="tr-delay-1">The Art of</span></span>
+        <span class="text-reveal block"><span class="tr-delay-2" style="background: linear-gradient(135deg, #fde047, #ca8a04); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Fire &amp; Smoke</span></span>
+      </h1>
+
+      <!-- Subtitle -->
+      <div class="reveal-on-scroll reveal-delay-2 max-w-2xl mx-auto">
+        <p class="text-white/60 text-lg sm:text-xl leading-relaxed mb-10">
+          Dry-aged prime cuts, hand-selected wines, and an atmosphere that lingers.
+          An unforgettable dining experience in the heart of Seattle.
+        </p>
+      </div>
+
+      <!-- CTAs -->
+      <div class="reveal-on-scroll reveal-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#reservations" class="btn-primary text-base py-3.5 px-10 shadow-lg shadow-gold-500/10">
+          Reserve Your Table
+        </a>
+        <a href="#menu" class="btn-outline text-base py-3.5 px-10">
+          Explore the Menu
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 reveal-on-scroll reveal-delay-4">
+      <span class="text-white/30 text-xs tracking-[0.15em] uppercase font-body font-medium">Scroll</span>
+      <div class="w-6 h-10 rounded-full border border-white/20 flex justify-center pt-2">
+        <div class="w-1 h-2.5 rounded-full bg-gold-500/60 animate-bounce"></div>
+      </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="hero-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0 C400,100 800,-20 1200,40 L1200,120 L0,120 Z" fill="#0a0a0a" opacity="0.8"/>
+        <path d="M0,10 C300,80 900,30 1200,60 L1200,120 L0,120 Z" fill="#0a0a0a"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT
+       ============================================ -->
+  <section id="about" class="relative py-28 md:py-36 bg-midnight-900 overflow-hidden">
+    <!-- Ambient background -->
+    <div class="ambient-orb w-[500px] h-[500px] bg-gold-500/5 -top-40 -right-40"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 md:gap-20 items-center">
+        <!-- Left: Image placeholder -->
+        <div class="reveal-on-scroll reveal-left relative">
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden">
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, #1a0a0a 0%, #2a1a1a 30%, #1a0a0a 60%, #0a0a0a 100%);"></div>
+            <!-- Decorative frame elements -->
+            <div class="absolute top-6 left-6 w-20 h-20 border-t-2 border-l-2 border-gold-500/30"></div>
+            <div class="absolute bottom-6 right-6 w-20 h-20 border-b-2 border-r-2 border-gold-500/30"></div>
+            <!-- Interior scene SVG placeholder -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <svg class="w-24 h-24 mx-auto text-gold-500/20 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 0-3 .5-4 1.5C7 5.5 6.5 7 6.5 8.5c0 1.5.5 3 1.5 4l4 4 4-4c1-1 1.5-2.5 1.5-4 0-1.5-.5-3-1.5-4C15 3.5 13.5 3 12 3z" />
+                </svg>
+                <p class="text-white/20 text-sm font-body tracking-widest uppercase">Interior Photography</p>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -right-4 bg-gradient-to-br from-midnight-800 to-midnight-900 border border-white/10 rounded-xl px-6 py-4 shadow-2xl reveal-on-scroll reveal-delay-3">
+            <p class="text-gold-500 font-display text-2xl">40+</p>
+            <p class="text-white/50 text-xs font-body tracking-wider uppercase">Years of Tradition</p>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="reveal-on-scroll reveal-right">
+          <div class="divider-line mb-6"></div>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6">
+            Where <span class="text-gold-500">Heritage</span><br />
+            Meets the Flame
+          </h2>
+          <p class="text-white/60 text-lg leading-relaxed mb-6">
+            Nestled in the vibrant heart of Capitol Hill, The Butcher's Table is more than a steakhouse — it's a celebration of the craft. Our dry-aging room is the soul of the kitchen, where each cut is cared for until it reaches absolute perfection.
+          </p>
+          <p class="text-white/40 leading-relaxed mb-8">
+            From the Pacific Northwest's finest ranches to your table, we source only the highest quality beef, aged a minimum of 45 days and seared over a custom 1800°F wood-fired grill. Every element — from our hand-cut steaks to our craft cocktail program — is built on an unwavering commitment to quality.
+          </p>
+
+          <!-- Stats row -->
+          <div class="grid grid-cols-3 gap-6 pt-4 border-t border-white/5">
+            <div>
+              <p class="counter-value text-3xl md:text-4xl" data-target="45">0</p>
+              <p class="text-white/40 text-xs tracking-wider uppercase mt-1">Days Aged Min.</p>
+            </div>
+            <div>
+              <p class="counter-value text-3xl md:text-4xl" data-target="1800">0</p>
+              <p class="text-white/40 text-xs tracking-wider uppercase mt-1">°F Grill Temp</p>
+            </div>
+            <div>
+              <p class="counter-value text-3xl md:text-4xl" data-target="100">0</p>
+              <p class="text-white/40 text-xs tracking-wider uppercase mt-1">% Prime Cuts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       EXPERIENCE DIVIDER
+       ============================================ -->
+  <section class="relative py-20 md:py-28 overflow-hidden bg-midnight-950">
+    <div class="ambient-orb w-[400px] h-[400px] bg-steak-500/10 left-1/2 -translate-x-1/2 top-0"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <div class="reveal-on-scroll reveal-scale">
+        <div class="divider-gold mb-8"></div>
+        <p class="font-display text-2xl md:text-3xl lg:text-4xl text-white/80 leading-relaxed italic">
+          "Steak is not just food. It's a ritual. A moment. A memory in the making."
+        </p>
+        <p class="text-gold-500 font-display text-sm tracking-widest uppercase mt-6">— Chef Marcus DeLuca</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MENU
+       ============================================ -->
+  <section id="menu" class="relative py-28 md:py-36 bg-midnight-900 overflow-hidden">
+    <!-- Ambient -->
+    <div class="ambient-orb w-[600px] h-[600px] bg-steak-500/5 -left-60 bottom-0"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="text-gold-500 text-xs tracking-[0.25em] uppercase font-body font-medium">From Our Kitchen</span>
+        <div class="divider-center my-5"></div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mt-4">Signature Cuts &amp; Provisions</h2>
+        <p class="text-white/40 mt-4 max-w-xl mx-auto">Dry-aged in-house. Grilled over wood fire. Served with reverence.</p>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Steak 1 -->
+        <div class="menu-card reveal-on-scroll reveal-delay-1" role="article" aria-label="Menu item: Dry-Aged Porterhouse">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">Porterhouse</h3>
+              <span class="menu-price">$82</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">45-day dry-aged, 32oz. The king of cuts — tender filet on one side, rich strip on the other.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Choice of 3 sauces</span>
+          </div>
+        </div>
+
+        <!-- Steak 2 -->
+        <div class="menu-card reveal-on-scroll reveal-delay-2" role="article" aria-label="Menu item: Japanese A5 Wagyu">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">A5 Japanese Wagyu</h3>
+              <span class="menu-price">$160</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">Kagoshima Prefecture, BMS 10+. Melt-in-your-mouth marbling, seared tableside.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Limited availability</span>
+          </div>
+        </div>
+
+        <!-- Steak 3 -->
+        <div class="menu-card reveal-on-scroll reveal-delay-3" role="article" aria-label="Menu item: Bone-In Ribeye">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">Bone-In Ribeye</h3>
+              <span class="menu-price">$68</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">22oz, prime grade, 45-day aged. The marrow-rich bone adds depth to every bite.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Most popular</span>
+          </div>
+        </div>
+
+        <!-- Steak 4 -->
+        <div class="menu-card reveal-on-scroll reveal-delay-1" role="article" aria-label="Menu item: Filet Mignon">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">Filet Mignon</h3>
+              <span class="menu-price">$58</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">8oz center-cut, USDA Prime. Butter-soft, wrapped in house-smoked bacon.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Gluten-free</span>
+          </div>
+        </div>
+
+        <!-- Side 1 -->
+        <div class="menu-card reveal-on-scroll reveal-delay-2" role="article" aria-label="Menu item: Truffle Mac & Four Cheese">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">Truffle Mac &amp; Four Cheese</h3>
+              <span class="menu-price">$24</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">Aged gruyère, smoked gouda, parmesan, and point reyes bleu with black truffle.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Vegetarian</span>
+          </div>
+        </div>
+
+        <!-- Cocktail -->
+        <div class="menu-card reveal-on-scroll reveal-delay-3" role="article" aria-label="Menu item: Smoked Old Fashioned">
+          <div class="menu-card-glow"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="font-display text-xl text-white">Smoked Old Fashioned</h3>
+              <span class="menu-price">$22</span>
+            </div>
+            <p class="text-white/40 text-sm leading-relaxed mb-3">Bulleit bourbon, angostura bitters, demerara, tableside cherrywood smoke.</p>
+            <span class="inline-block text-gold-500/60 text-[10px] tracking-[0.2em] uppercase font-medium">Signature cocktail</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Menu CTA -->
+      <div class="text-center mt-12 reveal-on-scroll">
+        <a href="#reservations" class="btn-outline">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY
+       ============================================ -->
+  <section id="gallery" class="relative py-28 md:py-36 bg-midnight-950 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="text-gold-500 text-xs tracking-[0.25em] uppercase font-body font-medium">Visual Journey</span>
+        <div class="divider-center my-5"></div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mt-4">The Experience</h2>
+        <p class="text-white/40 mt-4 max-w-xl mx-auto">A glimpse into the ambiance, the craft, and the moments that define us.</p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid reveal-on-scroll reveal-scale">
+        <!-- Item 1 -->
+        <div class="gallery-item wide">
+          <div style="background: linear-gradient(135deg, #1a0a0a 0%, #2a1510 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">The Dining Room</span>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="gallery-item tall">
+          <div style="background: linear-gradient(135deg, #2a1a0a 0%, #1a0a0a 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">Dry-Aging Room</span>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="gallery-item">
+          <div style="background: linear-gradient(135deg, #0a1a0a 0%, #1a1a0a 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">Crafted Cocktails</span>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="gallery-item tall">
+          <div style="background: linear-gradient(135deg, #1a0a1a 0%, #2a0a0a 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">The Grill</span>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="gallery-item">
+          <div style="background: linear-gradient(135deg, #0a0a1a 0%, #1a0a0a 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">Wine Cellar</span>
+          </div>
+        </div>
+        <!-- Item 6 -->
+        <div class="gallery-item wide">
+          <div style="background: linear-gradient(135deg, #1a0a0a 0%, #0a1a0a 50%, #0a0a0a 100%);"></div>
+          <div class="gallery-item-overlay">
+            <span class="text-white text-sm font-body font-medium tracking-wider">Private Dining</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       TESTIMONIALS
+       ============================================ -->
+  <section id="testimonials" class="relative py-28 md:py-36 bg-midnight-900 overflow-hidden">
+    <div class="ambient-orb w-[500px] h-[500px] bg-gold-500/5 right-0 top-0"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-12 reveal-on-scroll">
+        <span class="text-gold-500 text-xs tracking-[0.25em] uppercase font-body font-medium">Guest Reviews</span>
+        <div class="divider-center my-5"></div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mt-4">What Seattle Says</h2>
+      </div>
+
+      <!-- Scrollable testimonials -->
+      <div class="testimonials-scroll reveal-on-scroll">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card" role="article" aria-label="Review by Sarah M.">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-5">"The A5 Wagyu was transcendent. It arrived at the table on a hot stone, each slice melting like butter. The service — impeccable. This is what a steakhouse should be."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-700/20 flex items-center justify-center text-gold-500 font-display text-sm font-bold">SM</div>
+            <div>
+              <p class="text-white text-sm font-body font-medium">Sarah M.</p>
+              <p class="text-white/30 text-xs">OpenTable Diner</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card" role="article" aria-label="Review by David C.">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-5">"Best steak I've had outside of Chicago. The dry-aging program is extraordinary — you can taste the care in every bite. The bone-in ribeye is a masterpiece."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-700/20 flex items-center justify-center text-gold-500 font-display text-sm font-bold">DC</div>
+            <div>
+              <p class="text-white text-sm font-body font-medium">David C.</p>
+              <p class="text-white/30 text-xs">Google Reviews</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card" role="article" aria-label="Review by Emily R.">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-5">"The smoked old fashioned is an event in itself — they smoke it tableside under a glass dome. The atmosphere is sophisticated without being stuffy. Perfect date night spot."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-700/20 flex items-center justify-center text-gold-500 font-display text-sm font-bold">ER</div>
+            <div>
+              <p class="text-white text-sm font-body font-medium">Emily R.</p>
+              <p class="text-white/30 text-xs">Yelp Elite</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testimonial-card" role="article" aria-label="Review by Michael T.">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="text-white/70 text-sm leading-relaxed mb-5">"Brought a client here for dinner. The private dining room is stunning, wine list is deep (they have a sommelier!), and the porterhouse for two was flawless. They were impressed."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-700/20 flex items-center justify-center text-gold-500 font-display text-sm font-bold">MT</div>
+            <div>
+              <p class="text-white text-sm font-body font-medium">Michael T.</p>
+              <p class="text-white/30 text-xs">Corporate Dinner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       RESERVATIONS
+       ============================================ -->
+  <section id="reservations" class="relative py-28 md:py-36 bg-midnight-950 overflow-hidden">
+    <!-- Ambient -->
+    <div class="ambient-orb w-[600px] h-[600px] bg-gold-500/5 left-0 top-0"></div>
+    <div class="ambient-orb w-[400px] h-[400px] bg-steak-500/10 right-0 bottom-0"></div>
+
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+      <!-- Section Header -->
+      <div class="text-center mb-16 reveal-on-scroll">
+        <span class="text-gold-500 text-xs tracking-[0.25em] uppercase font-body font-medium">Book Your Experience</span>
+        <div class="divider-center my-5"></div>
+        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white mt-4">Reserve a Table</h2>
+        <p class="text-white/40 mt-4 max-w-xl mx-auto">Join us at The Butcher's Table for an evening of exceptional cuisine and warm hospitality.</p>
+      </div>
+
+      <!-- Reservation Form -->
+      <div class="max-w-2xl mx-auto reveal-on-scroll reveal-scale">
+        <form id="reservation-form" class="space-y-5" novalidate aria-label="Reservation form">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Name -->
+            <div>
+              <label for="res-name" class="form-label">Full Name</label>
+              <input type="text" id="res-name" class="form-input" placeholder="Your name" required aria-required="true" />
+              <p class="form-error" id="res-name-error">Please enter your name</p>
+            </div>
+            <!-- Email -->
+            <div>
+              <label for="res-email" class="form-label">Email</label>
+              <input type="email" id="res-email" class="form-input" placeholder="you@example.com" required aria-required="true" />
+              <p class="form-error" id="res-email-error">Please enter a valid email</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <!-- Date -->
+            <div>
+              <label for="res-date" class="form-label">Date</label>
+              <input type="date" id="res-date" class="form-input" required aria-required="true" />
+              <p class="form-error" id="res-date-error">Please select a date</p>
+            </div>
+            <!-- Time -->
+            <div>
+              <label for="res-time" class="form-label">Time</label>
+              <select id="res-time" class="form-input" required aria-required="true">
+                <option value="">Select time</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="17:30">5:30 PM</option>
+                <option value="18:00">6:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option>
+                <option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option>
+                <option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option>
+              </select>
+              <p class="form-error" id="res-time-error">Please select a time</p>
+            </div>
+            <!-- Guests -->
+            <div>
+              <label for="res-guests" class="form-label">Guests</label>
+              <select id="res-guests" class="form-input" required aria-required="true">
+                <option value="">Party size</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="7">7 Guests</option>
+                <option value="8">8+ Guests</option>
+              </select>
+              <p class="form-error" id="res-guests-error">Please select party size</p>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label for="res-phone" class="form-label">Phone (optional)</label>
+            <input type="tel" id="res-phone" class="form-input" placeholder="(206) 555-0173" />
+          </div>
+
+          <!-- Special Requests -->
+          <div>
+            <label for="res-requests" class="form-label">Special Requests (optional)</label>
+            <textarea id="res-requests" class="form-input min-h-[100px] resize-y" placeholder="Allergies, celebrations, seating preferences…"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="res-submit" class="btn-primary w-full justify-center py-4 text-base shadow-lg shadow-gold-500/10">
+            <span id="res-submit-text">Confirm Reservation</span>
+            <span id="res-submit-spinner" class="spinner" role="status" aria-label="Submitting"></span>
+          </button>
+          <p class="text-white/30 text-xs text-center">We'll confirm your reservation within 2 hours during business hours.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT / LOCATION
+       ============================================ -->
+  <section id="contact" class="relative py-28 md:py-36 bg-midnight-900 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 md:gap-20">
+        <!-- Left: Contact Details -->
+        <div class="reveal-on-scroll reveal-left">
+          <div class="divider-line mb-6"></div>
+          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-8">
+            Find <span class="text-gold-500">Us</span>
+          </h2>
+
+          <div class="space-y-8">
+            <!-- Address -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-display text-lg mb-1">Location</h3>
+                <p class="text-white/50 text-sm leading-relaxed">
+                  1525 Broadway, Suite 200<br />
+                  Capitol Hill, Seattle, WA 98122
+                </p>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-display text-lg mb-1">Hours</h3>
+                <div class="text-white/50 text-sm leading-relaxed space-y-1">
+                  <p class="flex justify-between max-w-[240px]"><span>Monday — Thursday</span><span class="text-white/40">5 PM — 10 PM</span></p>
+                  <p class="flex justify-between max-w-[240px]"><span>Friday — Saturday</span><span class="text-white/40">5 PM — 11 PM</span></p>
+                  <p class="flex justify-between max-w-[240px]"><span>Sunday</span><span class="text-white/40">4 PM — 9 PM</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-white font-display text-lg mb-1">Contact</h3>
+                <p class="text-white/50 text-sm leading-relaxed">
+                  <a href="tel:+12065550173" class="hover:text-gold-500 transition-colors duration-200">(206) 555-0173</a><br />
+                  <a href="mailto:hello@thebutcherstable.com" class="hover:text-gold-500 transition-colors duration-200">hello@thebutcherstable.com</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="mt-10 pt-8 border-t border-white/5">
+            <p class="text-white/40 text-xs tracking-wider uppercase font-medium mb-4">Follow Us</p>
+            <div class="flex items-center gap-3">
+              <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" class="social-link" aria-label="OpenTable" target="_blank" rel="noopener">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Map -->
+        <div class="reveal-on-scroll reveal-right">
+          <div class="rounded-2xl overflow-hidden aspect-[4/3] md:aspect-auto md:h-full min-h-[300px] relative">
+            <!-- Map embed placeholder — replace with actual embed -->
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1a0a0a 100%);"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center p-6">
+                <svg class="w-16 h-16 mx-auto text-gold-500/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                </svg>
+                <p class="text-white/30 text-sm font-body">1525 Broadway, Capitol Hill</p>
+                <p class="text-white/20 text-xs mt-1">Interactive map loads here</p>
+                <p class="text-white/20 text-xs">
+                  <a href="https://maps.google.com/?q=1525+Broadway+Seattle+WA+98122" target="_blank" rel="noopener" class="text-gold-500 hover:text-gold-400 underline transition-colors">Open in Google Maps →</a>
+                </p>
+              </div>
+            </div>
+            <!-- Decorative corners -->
+            <div class="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-gold-500/20"></div>
+            <div class="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-gold-500/20"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="bg-midnight-950 border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center text-midnight-900 font-display font-bold">BT</div>
+          <div>
+            <p class="text-white font-display text-sm">The Butcher's Table</p>
+            <p class="text-white/30 text-[10px] tracking-widest uppercase">Est. 2024 — Capitol Hill</p>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="flex items-center gap-6 text-sm text-white/40">
+          <a href="#about" class="hover:text-gold-500 transition-colors duration-200">About</a>
+          <a href="#menu" class="hover:text-gold-500 transition-colors duration-200">Menu</a>
+          <a href="#reservations" class="hover:text-gold-500 transition-colors duration-200">Reservations</a>
+          <a href="#contact" class="hover:text-gold-500 transition-colors duration-200">Contact</a>
+        </div>
+
+        <!-- Copyright -->
+        <p class="text-white/20 text-xs">
+          &copy; 2024 The Butcher's Table. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================
+       SUCCESS TOAST
+       ============================================ -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <div class="flex items-start gap-3">
+      <svg class="w-6 h-6 text-gold-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div>
+        <p id="toast-title" class="text-white font-display text-base">Reservation Received</p>
+        <p id="toast-message" class="text-white/50 text-sm mt-1">We'll confirm within 2 hours. Thank you!</p>
+      </div>
+      <button id="toast-close" class="text-white/30 hover:text-white transition-colors duration-200" aria-label="Close notification">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FLOATING MOBILE CTA
+       ============================================ -->
+  <div id="floating-cta" class="floating-cta md:hidden">
+    <a href="#reservations" class="btn-primary shadow-2xl shadow-gold-500/20 text-sm py-3 px-6">
+      Reserve a Table
+    </a>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // =============================================
+      // INTERSECTION OBSERVER — Reveal on Scroll
+      // =============================================
+      const revealElements = document.querySelectorAll('.reveal-on-scroll');
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -60px 0px',
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Text reveal observer
+      const textReveals = document.querySelectorAll('.text-reveal');
+      const textObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            textObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      textReveals.forEach(el => textObserver.observe(el));
+
+      // =============================================
+      // NAVBAR — Scroll state
+      // =============================================
+      const navbar = document.getElementById('navbar');
+      let lastScrollY = 0;
+
+      function updateNavbar() {
+        if (window.scrollY > 80) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        lastScrollY = window.scrollY;
+      }
+
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      // Active nav link based on scroll position
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      function updateActiveLink() {
+        const scrollPos = window.scrollY + 150;
+        let currentSection = '';
+
+        sections.forEach(section => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentSection = section.id;
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+      // =============================================
+      // MOBILE MENU
+      // =============================================
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      menuBtn.addEventListener('click', function() {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuIconOpen.classList.toggle('hidden', isOpen);
+        menuIconClose.classList.toggle('hidden', !isOpen);
+      });
+
+      // Close mobile menu on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+
+      // =============================================
+      // FLOATING CTA — Show on scroll
+      // =============================================
+      const floatingCta = document.getElementById('floating-cta');
+
+      function updateFloatingCta() {
+        if (window.scrollY > 600) {
+          floatingCta.classList.add('visible');
+        } else {
+          floatingCta.classList.remove('visible');
+        }
+      }
+      window.addEventListener('scroll', updateFloatingCta, { passive: true });
+
+      // =============================================
+      // COUNTER ANIMATION
+      // =============================================
+      const counters = document.querySelectorAll('.counter-value');
+      let countersAnimated = false;
+
+      function animateCounters() {
+        if (countersAnimated) return;
+
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          const duration = 2000;
+          const startTime = performance.now();
+          const startVal = 0;
+
+          function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentVal = Math.floor(startVal + (target - startVal) * eased);
+            counter.textContent = target <= 100 ? currentVal : Math.min(currentVal, target);
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target;
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+        });
+
+        countersAnimated = true;
+      }
+
+      // Trigger counters when about section is visible
+      const aboutSection = document.getElementById('about');
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (aboutSection) counterObserver.observe(aboutSection);
+
+      // =============================================
+      // MENU CARD — Mouse tracking glow
+      // =============================================
+      const menuCards = document.querySelectorAll('.menu-card');
+
+      menuCards.forEach(card => {
+        const glow = card.querySelector('.menu-card-glow');
+        if (!glow) return;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          glow.style.setProperty('--mouse-x', x + '%');
+          glow.style.setProperty('--mouse-y', y + '%');
+        });
+      });
+
+      // =============================================
+      // RESERVATION FORM
+      // =============================================
+      const form = document.getElementById('reservation-form');
+      const submitBtn = document.getElementById('res-submit');
+      const submitText = document.getElementById('res-submit-text');
+      const submitSpinner = document.getElementById('res-submit-spinner');
+      const toast = document.getElementById('toast');
+      const toastClose = document.getElementById('toast-close');
+
+      // Set min date for date input to today
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.setAttribute('min', `${yyyy}-${mm}-${dd}`);
+      }
+
+      function validateField(id, errorId, validator) {
+        const field = document.getElementById(id);
+        const error = document.getElementById(errorId);
+        const isValid = validator(field.value);
+
+        field.classList.toggle('error', !isValid);
+        error.classList.toggle('visible', !isValid);
+        return isValid;
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Validate all fields
+        const nameValid = validateField('res-name', 'res-name-error', v => v.trim().length >= 2);
+        const emailValid = validateField('res-email', 'res-email-error', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        const dateValid = validateField('res-date', 'res-date-error', v => v !== '');
+        const timeValid = validateField('res-time', 'res-time-error', v => v !== '');
+        const guestsValid = validateField('res-guests', 'res-guests-error', v => v !== '');
+
+        if (!nameValid || !emailValid || !dateValid || !timeValid || !guestsValid) {
+          // Scroll to first error
+          const firstError = form.querySelector('.error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstError.focus();
+          }
+          return;
+        }
+
+        // Simulate submission
+        submitBtn.disabled = true;
+        submitText.textContent = 'Submitting...';
+        submitSpinner.classList.add('active');
+
+        setTimeout(() => {
+          // Reset form
+          form.reset();
+          submitBtn.disabled = false;
+          submitText.textContent = 'Confirm Reservation';
+          submitSpinner.classList.remove('active');
+
+          // Show toast
+          toast.classList.add('visible');
+
+          // Auto-hide after 5 seconds
+          setTimeout(() => {
+            toast.classList.remove('visible');
+          }, 5000);
+        }, 1500);
+      });
+
+      // Real-time validation on blur
+      ['res-name', 'res-email', 'res-date', 'res-time', 'res-guests'].forEach(id => {
+        const field = document.getElementById(id);
+        if (!field) return;
+
+        field.addEventListener('blur', function() {
+          const errorId = id + '-error';
+          switch (id) {
+            case 'res-name':
+              validateField(id, errorId, v => v.trim().length >= 2);
+              break;
+            case 'res-email':
+              validateField(id, errorId, v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+              break;
+            default:
+              validateField(id, errorId, v => v !== '');
+          }
+        });
+      });
+
+      // Toast close
+      toastClose.addEventListener('click', () => {
+        toast.classList.remove('visible');
+      });
+
+      // =============================================
+      // PARALLAX (hero background)
+      // =============================================
+      const heroParallax = document.getElementById('hero-parallax');
+
+      window.addEventListener('scroll', function() {
+        const scrollY = window.scrollY;
+        if (heroParallax && scrollY < window.innerHeight) {
+          const translateY = scrollY * 0.35;
+          heroParallax.style.transform = `translateY(${translateY}px)`;
+        }
+      }, { passive: true });
+
+      // =============================================
+      // KEYBOARD: Escape closes mobile menu + toast
+      // =============================================
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+            menuBtn.focus();
+          }
+          toast.classList.remove('visible');
+        }
+      });
+
+      // =============================================
+      // SMOOTH SCROLL for anchor links
+      // =============================================
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const navHeight = navbar.offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth',
+            });
+          }
+        });
+      });
+
+      // =============================================
+      // PERFORMANCE: Set touch-action for gallery
+      // =============================================
+      if ('ontouchstart' in window) {
+        document.querySelectorAll('.gallery-item').forEach(el => {
+          el.style.touchAction = 'manipulation';
+        });
+        document.querySelectorAll('.menu-card').forEach(el => {
+          el.style.touchAction = 'manipulation';
+        });
+      }
+
+      console.log('🍖 The Butcher\'s Table — crafted with fire & smoke');
+    })();
+  </script>
+</body>
+</html>
